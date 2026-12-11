@@ -1,0 +1,11 @@
+node_modules
+.next
+.next-build
+out
+*.tsbuildinfo
+next-env.d.ts
+shots
+.taste-skill
+
+# private source notes: phone number + job-target research, never commit
+Utkarsh Shukla Master Profile.md
