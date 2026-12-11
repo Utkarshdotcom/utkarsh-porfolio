@@ -32,6 +32,10 @@ export default function Flex() {
     let raf = 0;
     let visible = false;
     let lp = 0;
+    // colours come from the page tokens, so the toy follows the palette
+    const css = getComputedStyle(canvas);
+    const INK = css.getPropertyValue("--ink").trim() || "#15171c";
+    const RED = css.getPropertyValue("--red").trim() || "#c8381f";
 
     const size = () => {
       const r = canvas.getBoundingClientRect();
@@ -48,7 +52,7 @@ export default function Flex() {
       const mid = h * 0.5;
       // threshold lines (rectified envelope crosses these)
       const ty = mid - THRESHOLD * mid * 0.92;
-      ctx.strokeStyle = "rgba(200,56,31,.9)";
+      ctx.strokeStyle = RED;
       ctx.setLineDash([6, 5]);
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -57,7 +61,7 @@ export default function Flex() {
       ctx.stroke();
       ctx.setLineDash([]);
       // raw signal
-      ctx.strokeStyle = "#15171c";
+      ctx.strokeStyle = INK;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       for (let k = 0; k < N; k++) {
@@ -68,7 +72,7 @@ export default function Flex() {
       }
       ctx.stroke();
       // envelope
-      ctx.strokeStyle = "#c8381f";
+      ctx.strokeStyle = RED;
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (let k = 0; k < N; k++) {

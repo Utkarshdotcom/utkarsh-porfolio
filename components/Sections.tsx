@@ -1,6 +1,6 @@
 import { about, bench, contact, explorations, loves, notes, principles, site, work, type CaseStudy } from "@/content/profile";
-import { PlateHead, SectionHead, Todo } from "./Bits";
-import { ArmDrawing, DotsVisual, FirebirdVisual, GlassesVisual, SketchDrawing, VaaniVisual } from "./Visuals";
+import { HalftoneRule, Orbits, PlateHead, SectionHead, Todo } from "./Bits";
+import { ArmDrawing, DotsVisual, FirebirdVisual, GlassesVisual, VaaniVisual } from "./Visuals";
 import Triage from "./Triage";
 import Flex from "./Flex";
 import Viewfinder from "./Viewfinder";
@@ -26,6 +26,9 @@ function Case({ c, index }: { c: CaseStudy; index: number }) {
   const flip = index % 2 === 1;
   return (
     <article id={c.id} className="case" data-flip={flip || undefined} aria-labelledby={`${c.id}-t`}>
+      <span className="case-num" aria-hidden="true">
+        {c.plate.replace(/\D/g, "")}
+      </span>
       <PlateHead plate={c.plate} meta={c.meta} />
       <div className="case-grid">
         <div className="case-text">
@@ -114,6 +117,7 @@ function Case({ c, index }: { c: CaseStudy; index: number }) {
 export function Work() {
   return (
     <section id="work" className="section" aria-labelledby="work-h">
+      <Orbits className="work-orbits" rings={[110, 200, 290, 380]} />
       <div className="wrap">
         <SectionHead id="work-h" plate="Plates 01–05" title="Work" dek="Five things I built, start to finish. Each one is the problem, what I did, and what happened." />
         {work.map((c, i) => (
@@ -200,7 +204,15 @@ export function Loves() {
               {loves.art.title}
             </h3>
             <p>{loves.art.body}</p>
-            <SketchDrawing />
+            <ul className="mediums">
+              {loves.art.mediums.map((m, i) => (
+                <li key={m.k}>
+                  <MediumGlyph i={i} />
+                  <span className="mono-label">{m.k}</span>
+                  <span>{m.v}</span>
+                </li>
+              ))}
+            </ul>
             <Todo ratio="16 / 7" className="todo-small">
               {loves.art.todo.replace(/^TODO:\s*/, "")}
             </Todo>
@@ -240,11 +252,27 @@ export function Loves() {
   );
 }
 
+/** Small ink marks for the three mediums: a written line, a waveform, a viewfinder. */
+function MediumGlyph({ i }: { i: number }) {
+  return (
+    <svg className="medium-glyph" viewBox="0 0 40 24" aria-hidden="true">
+      {i === 0 && <path d="M2 16c4-6 6 4 10-2s5 3 9-1 5 2 8-1 5 1 9-2" />}
+      {i === 1 && <path d="M2 12h4l2-6 3 12 3-16 3 20 3-14 3 8 2-4h13" />}
+      {i === 2 && (
+        <>
+          <path d="M3 8V3h6M31 3h6v5M37 16v5h-6M9 21H3v-5" />
+          <circle cx="20" cy="12" r="1.6" className="medium-dot" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /* ============================== Explorations ============================== */
 
 export function Explorations() {
   const g = explorations.getFunded;
-  const d = explorations.dpdp;
+  const k = explorations.kitchen;
   return (
     <section id="explorations" className="section section--tint" aria-labelledby="exp-h">
       <div className="wrap">
@@ -290,41 +318,42 @@ export function Explorations() {
             </div>
           </article>
 
-          <article id={d.id} className="exp" aria-labelledby="dp-t">
-            <PlateHead plate="08.2" meta={d.meta} />
-            <h3 id="dp-t" className="exp-title">
-              {d.title}
+          <article id={k.id} className="exp" aria-labelledby="kt-t">
+            <PlateHead plate="08.2" meta={k.meta} />
+            <h3 id="kt-t" className="exp-title">
+              {k.title}
             </h3>
-            <p>{d.problem}</p>
-            <p>{d.method}</p>
-            <div className="big-count">
-              <span className="display">34 × 7</span>
-              <span className="mono-label">industries × criteria</span>
-            </div>
-            <ul className="tags">
-              {d.criteria.map((a) => (
-                <li key={a}>{a}</li>
+            <p>{k.problem}</p>
+            <p>{k.concept}</p>
+            <p className="exp-edge">
+              <span className="mono-label">The hidden advantage</span>
+              {k.edge}
+            </p>
+            <ol className="funnel" aria-label="Who it is for">
+              {k.funnel.map((f) => (
+                <li key={f.n}>
+                  <span className="display">{f.n}</span>
+                  <span className="mono-label">{f.l}</span>
+                </li>
               ))}
-            </ul>
-            <div className="rank">
-              <div>
-                <p className="mono-label rank-h">Top of the list</p>
-                <ol>
-                  {d.top.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ol>
-              </div>
-              <div>
-                <p className="mono-label rank-h">Bottom of the list</p>
-                <ol className="rank-bottom">
-                  {d.bottom.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ol>
-              </div>
+            </ol>
+            <p className="funnel-flow">{k.flow}</p>
+            <dl className="exp-notes">
+              {k.notes.map((n) => (
+                <div key={n.k}>
+                  <dt className="mono-label">{n.k}</dt>
+                  <dd>{n.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="pilot">
+              <p>{k.pilot.what}</p>
+              <ul>
+                {k.pilot.checks.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
             </div>
-            <p className="exp-finding">{d.finding}</p>
           </article>
         </div>
 
@@ -346,7 +375,12 @@ export function About() {
         <SectionHead id="about-h" plate="Plate 09" title={about.title} />
         <div className="about-grid">
           <div className="about-portrait">
-            <Todo ratio="4 / 5">{about.portraitTodo.replace(/^TODO:\s*/, "")}</Todo>
+            <figure className="portrait">
+              <img src={about.portrait.src} alt={about.portrait.alt} width={648} height={810} loading="lazy" decoding="async" />
+              <figcaption className="mono-label">
+                <span aria-hidden="true">fig.</span> {about.portrait.caption}
+              </figcaption>
+            </figure>
             <dl className="edu">
               <div>
                 <dt className="mono-label">Studied</dt>
@@ -438,6 +472,8 @@ export function Notes() {
 export function Contact() {
   return (
     <footer id="contact" className="contact" aria-labelledby="contact-h">
+      <HalftoneRule />
+      <Orbits className="contact-orbits" />
       <div className="wrap">
         <PlateHead plate="End of sheet" meta={`${site.place} · 2026`} />
         <h2 id="contact-h" className="display contact-title">
@@ -460,7 +496,7 @@ export function Contact() {
         <div className="colophon">
           <p className="margin-note">{contact.footer}</p>
           <p className="mono-label">
-            © 2026 {site.name} · Drawn in code · Archivo, Newsreader, IBM Plex Mono, Caveat
+            © 2026 {site.name} · Drawn in code · Archivo, IBM Plex Mono, Caveat
           </p>
         </div>
       </div>

@@ -3,46 +3,68 @@
 import { useEffect, useState } from "react";
 import { sheets } from "@/content/profile";
 
-/** A drawing-sheet counter in the corner: "Sheet 03 / 09 · FDE Collective". */
+/**
+ * A drawing-sheet counter in the margin: "Sheet 03 / 09 · FDE Collective".
+ * Desktop only (it's hidden below 1200px, so it doesn't run there either).
+ * Uses IntersectionObservers, so it does no work while scrolling between sections.
+ */
 export default function SheetCounter() {
   const [i, setI] = useState(0);
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    const els = sheets.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
-    const contact = document.getElementById("contact");
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const line = window.innerHeight * 0.35;
-      let cur = 0;
-      els.forEach((el, k) => {
-        if (el.getBoundingClientRect().top <= line) cur = k;
+    const wide = window.matchMedia("(min-width: 1200px)");
+    let observers: IntersectionObserver[] = [];
+
+    const start = () => {
+      observers.forEach((o) => o.disconnect());
+      observers = [];
+      if (!wide.matches) return;
+
+      // the current sheet is whichever one crosses a line 35% down the screen
+      const line = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const k = sheets.findIndex((s) => s.id === e.target.id);
+            if (k >= 0) setI(k);
+          }
+        },
+        { rootMargin: "-35% 0px -64% 0px" }
+      );
+      sheets.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el) line.observe(el);
       });
-      setI(cur);
-      const pastHero = window.scrollY > window.innerHeight * 0.8;
-      const atEnd = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.9 : false;
-      setOn(pastHero && !atEnd);
+
+      // shown between the end of the hero and the start of the contact sheet
+      let inHero = true, atEnd = false;
+      const vis = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.target.classList.contains("hero")) inHero = e.isIntersecting;
+          else atEnd = e.isIntersecting;
+        }
+        setOn(!inHero && !atEnd);
+      });
+      const hero = document.querySelector(".hero");
+      const contact = document.getElementById("contact");
+      if (hero) vis.observe(hero);
+      if (contact) vis.observe(contact);
+      observers = [line, vis];
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+
+    start();
+    wide.addEventListener("change", start);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
+      wide.removeEventListener("change", start);
+      observers.forEach((o) => o.disconnect());
     };
   }, []);
 
   const s = sheets[i];
   return (
     <div className="sheet-counter" data-on={on || undefined} aria-hidden="true">
-      <span className="sc-n">
-        Sheet {s.n} / 09
-      </span>
+      <span className="sc-n">Sheet {s.n} / 09</span>
       <span className="sc-name">{s.name}</span>
     </div>
   );

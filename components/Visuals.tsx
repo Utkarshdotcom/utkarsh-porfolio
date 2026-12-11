@@ -77,7 +77,7 @@ export function DotsVisual() {
   );
 }
 
-/* ---------------- Plate 02: Vaani voice agent ---------------- */
+/* ---------------- Plate 05: Vaani voice agent ---------------- */
 function seeded(n: number) {
   // deterministic pseudo-random so server and client agree
   let s = 7;
@@ -182,7 +182,7 @@ export function VaaniVisual() {
   );
 }
 
-/* ---------------- Plate 04: AR smart glasses, exploded ---------------- */
+/* ---------------- Plate 03: AR smart glasses, exploded ---------------- */
 export function GlassesVisual() {
   const parts = [
     { n: 1, label: "Frame", y: 0 },
@@ -290,7 +290,7 @@ export function GlassesVisual() {
   );
 }
 
-/* ---------------- Plate 05: FirebirdVR ---------------- */
+/* ---------------- Plate 04: FirebirdVR ---------------- */
 export function FirebirdVisual() {
   return (
     <div className="vis vis-firebird">
@@ -379,30 +379,6 @@ export function ArmDrawing() {
   );
 }
 
-/* ---------------- Loves: art, a loose sketch ---------------- */
-export function SketchDrawing() {
-  return (
-    <svg className="sketch" viewBox="0 0 360 220" role="img" aria-labelledby="sk-t">
-      <title id="sk-t">A loose ink sketch of a street: rooflines, a tree and a lamppost, the kind of drawing urban sketchers make on location.</title>
-      <g fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-        <path strokeWidth="1.6" d="M6 196 C 90 192, 250 200, 354 194" />
-        <path strokeWidth="1.3" d="M20 196 V92 L58 64 L98 92 V196" />
-        <path strokeWidth="1" d="M18 94 L60 62 L100 94" />
-        <path strokeWidth="1.3" d="M98 196 V110 H170 V196" />
-        <path strokeWidth="1.3" d="M170 196 V70 Q 200 48 232 70 V196" />
-        <path strokeWidth="1" d="M186 196 V150 Q 201 136 216 150 V196" />
-        <path strokeWidth="1" d="M36 120 h20 v24 h-20z M68 120 h18 v24 h-18z M110 128 h18 v18 h-18z M140 128 h18 v18 h-18z M182 92 h14 v20 h-14z M206 92 h14 v20 h-14z" />
-        <path strokeWidth="1.2" d="M276 196 V128 M276 128 C 240 126, 244 84, 270 82 C 266 58, 312 52, 312 80 C 338 80, 336 124, 302 126 C 296 132, 284 130, 276 128" />
-        <path strokeWidth="1.2" d="M330 196 V100 M322 100 h16 M324 100 l6 -10 l6 10" />
-        <path strokeWidth="0.6" opacity="0.6" d="M24 170 l12 -14 M30 176 l14 -16 M104 176 l12 -12 M112 182 l14 -14 M174 172 l10 -10 M178 180 l12 -12" />
-      </g>
-      <path d="M190 40 q30 -20 60 -4 q20 -16 40 2" fill="none" stroke={RED} strokeWidth="1.2" strokeLinecap="round" />
-      <text x="250" y="24" className="svg-hand" fill={RED}>
-        drawn on location
-      </text>
-    </svg>
-  );
-}
 
 /* ---------------- Bench: Pi camera viewfinder ---------------- */
 export function FaceDrawing() {

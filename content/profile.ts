@@ -20,10 +20,10 @@ export const site = {
 export const sheets = [
   { id: "top", n: "00", name: "The builder’s hand" },
   { id: "dots", n: "01", name: "Dots" },
-  { id: "vaani", n: "02", name: "Voice agent" },
-  { id: "fde", n: "03", name: "FDE Collective" },
-  { id: "glasses", n: "04", name: "AR glasses" },
-  { id: "firebird", n: "05", name: "FirebirdVR" },
+  { id: "fde", n: "02", name: "FDE Collective" },
+  { id: "glasses", n: "03", name: "AR glasses" },
+  { id: "firebird", n: "04", name: "FirebirdVR" },
+  { id: "vaani", n: "05", name: "Voice agent" },
   { id: "bench", n: "06", name: "The bench" },
   { id: "loves", n: "07", name: "Under the projects" },
   { id: "explorations", n: "08", name: "Explorations" },
@@ -48,14 +48,9 @@ export const hero = {
     "Founder of Dots. Forward-deployed engineer for voice AI. Hardware tinkerer. In love with robot arms, bionic hands, art and the human mind.",
   marginNote: "press & hold anywhere — it grips.",
   marginNoteTouch: "press & hold the hand — it grips.",
-  marginNoteSub: "(yes, I really like prosthetics)",
   holdLabel: "Hold to grip",
-  titleBlock: [
-    { k: "Drawn by", v: "U. Shukla" },
-    { k: "Title", v: "Builder’s hand, rev. 2026" },
-    { k: "Location", v: "Bengaluru, IN" },
-    { k: "Sheet", v: "00 of 09" },
-  ],
+  /** Shown once scrolling has built the hand. His own line, from the About bio. */
+  builtLine: "I’d rather build something useful than keep a neat job title.",
   /** One callout per finger. `part` maps to the 3D hand. */
   callouts: [
     { n: "01", label: "Software", part: "index", href: "#vaani", note: "voice agents, apps, APIs" },
@@ -123,8 +118,94 @@ export const work: CaseStudy[] = [
     visual: "dots",
   },
   {
-    id: "vaani",
+    id: "fde",
     plate: "Plate 02",
+    meta: "Community · Bangalore pilot · Show #1, Jan 2027",
+    title: "The FDE Collective",
+    dek: "“We sell problems. The solutions get hired.” A city community for forward-deployed engineers.",
+    problem:
+      "FDEs are the engineers who stay in the room after the demo. They’re judged on the problems they found, not the code they wrote. A CV can’t show that.",
+    did: [
+      {
+        heading: "You don’t apply, you play",
+        items: [
+          "Everyone plays Deployment Day, a four-minute browser game: you’re the FDE at a Bangalore logistics company, three weeks from go-live.",
+          "Sort tickets into Dig in, Fix now or Ship it, survive incidents with real error logs, answer hard customer moments.",
+          "A Customer trust meter runs beside the score. Hit zero and the customer churns.",
+          "Your level decides the invite: Curious, Builder or Expert.",
+        ],
+      },
+      {
+        heading: "So far",
+        items: [
+          "Wrote the full website and game design brief, and designed both.",
+          "Hired the first team member: a three-month Marketing & Content intern.",
+          "Next: Dubai, then San Francisco. At every show, companies bring real problems and watch 10+ teams solve them live.",
+        ],
+      },
+    ],
+    stats: [
+      { value: "4 min", label: "to play your way in" },
+      { value: "3", label: "levels: Curious, Builder, Expert" },
+      { value: "10+", label: "teams per live show" },
+      { value: "Jan ’27", label: "Show #1, Bangalore" },
+    ],
+    visual: "fde",
+  },
+  {
+    id: "glasses",
+    plate: "Plate 03",
+    meta: "Engineering capstone · Hardware",
+    title: "AR smart glasses",
+    dek: "Not a Unity demo. A physical prototype you wear.",
+    problem:
+      "A wearable computer has to know three things before it’s useful: where it is, what it sees, and where to draw. Each one is a hardware problem before it’s a software one.",
+    did: [
+      {
+        items: [
+          "Designed and built a wearable prototype that brings together embedded compute, sensors, AR optics and software.",
+          "Compute on an ARM Cortex-A53. Camera, image sensors and LiDAR for seeing.",
+          "Studied waveguide and birdbath optics, lens design, and what a face can actually carry.",
+          "Sensor fusion, monocular and stereo SLAM, and spatial localization to pin 3D objects to the world.",
+        ],
+      },
+    ],
+    stats: [],
+    outcome:
+      "One working wearable that knew where it was, what it saw and where to draw. It sent me looking at smart-glasses companies, hardware jobs and the future of wearable computing.",
+    note: "A first step toward machines worn on the body.",
+    visual: "glasses",
+  },
+  {
+    id: "firebird",
+    plate: "Plate 04",
+    meta: "FirebirdVR / GuruVR · Jan – Dec 2025",
+    title: "Intern to Product Owner in three months",
+    dek: "Built GuruVR’s creator platform from nothing, while still writing production code.",
+    problem:
+      "Educators and creators needed a place to build and publish VR learning content, and colleges needed a reason to bring it to students.",
+    did: [
+      {
+        items: [
+          "Joined as a Unity Developer Intern writing production C#.",
+          "Promoted to Product Owner within three months.",
+          "Led creator.guruvr.ai from scratch: architecture, feature definition, delivery, still committing code.",
+          "Worked across onboarding, community and partnerships with educational institutions.",
+        ],
+      },
+    ],
+    stats: [
+      { value: "0 → 200+", label: "creators on the platform" },
+      { value: "200+", label: "student users" },
+      { value: "30", label: "college MOUs" },
+      { value: "3 mo", label: "intern to Product Owner" },
+    ],
+    links: [{ href: "https://creator.guruvr.ai", label: "creator.guruvr.ai" }],
+    visual: "firebird",
+  },
+  {
+    id: "vaani",
+    plate: "Plate 05",
     meta: "Forward-deployed build · Nov 2026",
     title: "An EMI agent that speaks Hinglish",
     dek: "A voice agent for a (fictional) lender: configure it, break it on purpose, wire it into the customer’s systems.",
@@ -168,92 +249,6 @@ export const work: CaseStudy[] = [
       { href: "https://github.com/Utkarshdotcom/vaani-emi-agent-demo", label: "Repo, demos & reports" },
     ],
     visual: "vaani",
-  },
-  {
-    id: "fde",
-    plate: "Plate 03",
-    meta: "Community · Bangalore pilot · Show #1, Jan 2027",
-    title: "The FDE Collective",
-    dek: "“We sell problems. The solutions get hired.” A city community for forward-deployed engineers.",
-    problem:
-      "FDEs are the engineers who stay in the room after the demo. They’re judged on the problems they found, not the code they wrote. A CV can’t show that.",
-    did: [
-      {
-        heading: "You don’t apply, you play",
-        items: [
-          "Everyone plays Deployment Day, a four-minute browser game: you’re the FDE at a Bangalore logistics company, three weeks from go-live.",
-          "Sort tickets into Dig in, Fix now or Ship it, survive incidents with real error logs, answer hard customer moments.",
-          "A Customer trust meter runs beside the score. Hit zero and the customer churns.",
-          "Your level decides the invite: Curious, Builder or Expert.",
-        ],
-      },
-      {
-        heading: "So far",
-        items: [
-          "Wrote the full website and game design brief, and designed both.",
-          "Hired the first team member: a three-month Marketing & Content intern.",
-          "Next: Dubai, then San Francisco. At every show, companies bring real problems and watch 10+ teams solve them live.",
-        ],
-      },
-    ],
-    stats: [
-      { value: "4 min", label: "to play your way in" },
-      { value: "3", label: "levels: Curious, Builder, Expert" },
-      { value: "10+", label: "teams per live show" },
-      { value: "Jan ’27", label: "Show #1, Bangalore" },
-    ],
-    visual: "fde",
-  },
-  {
-    id: "glasses",
-    plate: "Plate 04",
-    meta: "Engineering capstone · Hardware",
-    title: "AR smart glasses",
-    dek: "Not a Unity demo. A physical prototype you wear.",
-    problem:
-      "A wearable computer has to know three things before it’s useful: where it is, what it sees, and where to draw. Each one is a hardware problem before it’s a software one.",
-    did: [
-      {
-        items: [
-          "Designed and built a wearable prototype that brings together embedded compute, sensors, AR optics and software.",
-          "Compute on an ARM Cortex-A53. Camera, image sensors and LiDAR for seeing.",
-          "Studied waveguide and birdbath optics, lens design, and what a face can actually carry.",
-          "Sensor fusion, monocular and stereo SLAM, and spatial localization to pin 3D objects to the world.",
-        ],
-      },
-    ],
-    stats: [],
-    outcome:
-      "One working wearable that knew where it was, what it saw and where to draw. It sent me looking at smart-glasses companies, hardware jobs and the future of wearable computing.",
-    note: "A first step toward machines worn on the body.",
-    visual: "glasses",
-  },
-  {
-    id: "firebird",
-    plate: "Plate 05",
-    meta: "FirebirdVR / GuruVR · Jan – Dec 2025",
-    title: "Intern to Product Owner in three months",
-    dek: "Built GuruVR’s creator platform from nothing, while still writing production code.",
-    problem:
-      "Educators and creators needed a place to build and publish VR learning content, and colleges needed a reason to bring it to students.",
-    did: [
-      {
-        items: [
-          "Joined as a Unity Developer Intern writing production C#.",
-          "Promoted to Product Owner within three months.",
-          "Led creator.guruvr.ai from scratch: architecture, feature definition, delivery, still committing code.",
-          "Worked across onboarding, community and partnerships with educational institutions.",
-        ],
-      },
-    ],
-    stats: [
-      { value: "0 → 200+", label: "creators on the platform" },
-      { value: "200+", label: "student users" },
-      { value: "30", label: "college MOUs" },
-      { value: "3 mo", label: "intern to Product Owner" },
-    ],
-    links: [{ href: "https://creator.guruvr.ai", label: "creator.guruvr.ai" }],
-    visual: "firebird",
   },
 ];
 
@@ -366,8 +361,13 @@ export const loves = {
   },
   art: {
     title: "Art",
-    body: "It shows up in Sketch Walk, built for people who draw cities. In how much I care about type, brand and finish. And in an eye for things that are made well.",
-    todo: "TODO: add 2–3 of your own sketches or photos of artwork here (JPG, ~1200px).",
+    body: "I write poems and short passages. I play instruments, write songs and make beats. And I take pictures, mostly on my phone. It’s always with me, so it’s how I keep what I notice and show how I see things.",
+    mediums: [
+      { k: "Words", v: "Poems and passages" },
+      { k: "Sound", v: "Instruments, songs, beats" },
+      { k: "Light", v: "Photos, shot on my phone" },
+    ],
+    todo: "TODO: add 3–4 of your phone photos (JPG, ~1200px). A line from a poem or a link to a song or beat would work here too.",
   },
   psychology: {
     title: "Psychology",
@@ -444,19 +444,49 @@ export const explorations = {
       },
     ],
   },
-  dpdp: {
-    id: "dpdp",
-    title: "DPDP compliance-as-a-service",
-    meta: "Market research · Dec 2026",
+  kitchen: {
+    id: "kitchen",
+    title: "AI kitchen",
+    meta: "Concept & pilot plan",
     problem:
-      "India’s Digital Personal Data Protection Act gives new duties to every business that holds personal data. Who needs help most, and who will pay for it?",
-    method: "A weighted ranking of 34 Indian industries on seven criteria. Change a weight and the ranking recalculates.",
-    criteria: [
-      "Data sensitivity", "DPDP exposure", "In-house gap", "Ability to pay", "Competition", "Market size", "Ease of reach",
+      "Young urban Indians, especially Gen Z living alone in tier-1 cities, never learned to cook or eat well, and can’t keep a kitchen stocked.",
+    concept:
+      "An AI kitchen companion that plans your meals, orders the groceries, coaches you while you cook and tracks your health along the way. It builds the cart and places the order through quick-commerce connections like Swiggy Instamart’s MCP: no app-switching, no shopping lists.",
+    edge:
+      "The pantry tracks itself. Orders add stock and every cooked recipe uses it up, so nobody scans or types anything in.",
+    funnel: [
+      { n: "~17M", l: "young adults in India’s 8 biggest metros" },
+      { n: "~7.8M", l: "kitchens they run" },
+      { n: "~4.5M", l: "actually cook, and lack the skills" },
     ],
-    top: ["Diagnostic labs & pathology chains", "K-12 schools", "Coaching institutes", "Specialty clinics"],
-    bottom: ["Large banks", "Big e-commerce marketplaces"],
-    finding: "The opportunity sits where data is very sensitive and nobody in-house can handle it. The giants rank last: they build it themselves.",
+    flow: "Roughly $6–10B a year in groceries flows through them.",
+    notes: [
+      {
+        k: "Versus M",
+        v: "The Dunzo founder’s startup (~$20M raised) coordinates cooks for affluent families. This teaches the beginner who cooks for themselves: cheaper, self-serve, grows without salespeople.",
+      },
+      {
+        k: "Revenue",
+        v: "Only 2–5% will pay ₹99–199 a month, so the real money is grocery commissions, food-brand recipe placements, and deals with co-living operators and employers.",
+      },
+      {
+        k: "The pitch",
+        v: "Lead with savings (“cook 4 nights a week, save ₹3,000 a month”) and health, not with getting organised.",
+      },
+      {
+        k: "Phase 2",
+        v: "A remote marketplace of human cooking helpers, home cooks and didis, for live rescue calls and coaching on top of the AI. Home-visit cooks stay with partners like Snabbit, Pronto and InstaHelp.",
+      },
+    ],
+    pilot: {
+      what: "Next: a 4-week WhatsApp concierge pilot with 30–50 users in Bengaluru or Pune.",
+      checks: [
+        "Do they cook from the plan?",
+        "Do they route their groceries through it?",
+        "Do they stay past week 4?",
+        "Will they pay?",
+      ],
+    },
   },
   wearable: {
     title: "Wearable camera concepts",
@@ -466,7 +496,11 @@ export const explorations = {
 
 export const about = {
   title: "About",
-  portraitTodo: "TODO: portrait photo. Natural light, at a workbench or outdoors, 4:5, ~1600px tall.",
+  portrait: {
+    src: "/portrait.webp",
+    alt: "Utkarsh, microphone in hand, presenting Dots with the app’s Google Play page on the screen behind him.",
+    caption: "Presenting Dots",
+  },
   bio: [
     "I’m an engineer, founder and curious generalist in Bengaluru.",
     "I studied Electrical and Computer Engineering at MIT World Peace University, Pune. Then I went from Unity intern to Product Owner at FirebirdVR in three months, and founded Dots, a social app that helps people meet in the real world, now at 1,000+ users.",
@@ -498,7 +532,7 @@ export const about = {
     { when: "1 Jan 2026", what: "Founds Dots." },
     { when: "2026", what: "Sketch Walk: 500 sketchers, four days, on-site." },
     { when: "Nov 2026", what: "Dots passes 1,000 users. Vaani voice agent deployed and stress-tested." },
-    { when: "Dec 2026", what: "getFunded and DPDP research. First FDE Collective hire." },
+    { when: "Dec 2026", what: "getFunded research. First FDE Collective hire." },
     { when: "Jan 2027", what: "FDE Collective Show #1, Bangalore. (Planned.)" },
   ],
   traits: ["Curious", "Restless", "Experimental", "Technical but commercially aware", "Comfortable with ambiguity", "Drawn to both art and machines"],
@@ -508,9 +542,9 @@ export const notes = {
   title: "Notes",
   dek: "Things learned while building. Coming soon.",
   items: [
-    { title: "TODO: first note", hint: "e.g. what 500 sketchers taught me about uptime" },
-    { title: "TODO: second note", hint: "e.g. why the 7-day limit lives in code" },
-    { title: "TODO: third note", hint: "e.g. the riskiest assumption in getFunded" },
+    { title: "TODO: first note", hint: "e.g. The bug that ended every call at 14–17 seconds" },
+    { title: "TODO: second note", hint: "e.g. “Add an export button” means someone is retyping data" },
+    { title: "TODO: third note", hint: "e.g. 36 assumptions before a line of code" },
   ],
 };
 

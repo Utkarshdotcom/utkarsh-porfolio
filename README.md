@@ -1,7 +1,10 @@
 # utkarshshukla — field notes on a hand
 
-Personal site for Utkarsh Shukla. An ink-on-paper field notebook whose hero is a bionic hand,
-built live in three.js from simple parts. Press and hold to make it grip; hover a callout and it points.
+Personal site for Utkarsh Shukla. An ink-on-paper field notebook (#EEEAE0 paper, one red pen).
+The hero is a bionic hand built live in three.js from simple parts. Scrolling sweeps a scan plane across it,
+so it goes from a drawn wireframe to a built object in halftone. Press and hold to make it grip; hover a
+callout, or a finger itself, and it moves. Left alone it rests like a real hand: a natural curl,
+slow drift and breathing, and every few seconds a small gesture (a finger roll, a tap, a pinch, a stretch).
 
 - Concept and references: [`research/CONCEPTS.md`](research/CONCEPTS.md), [`research/REFERENCES.md`](research/REFERENCES.md)
 - **All copy lives in [`content/profile.ts`](content/profile.ts).** Edit text there; components only lay it out.
@@ -31,19 +34,27 @@ npm start            # serves out/ locally to check the build
 
 | Piece | Where |
 | --- | --- |
-| Hero hand (three.js, lines on paper, springs) | `components/hand/handScene.ts` |
-| Hero layout, callouts and leader lines, grip / point | `components/Hero.tsx` |
+| Hero hand (three.js: halftone pass + grid wireframe, scan plane, springs, idle gestures, finger picking) | `components/hand/handScene.ts` |
+| Hero: pinned scroll stage, callouts, readout, grip / point | `components/Hero.tsx` |
 | Case studies, bench, loves, explorations, about, contact | `components/Sections.tsx` |
 | Hand-built SVG drawings | `components/Visuals.tsx` |
 | Triage mini-game (Deployment Day taste) | `components/Triage.tsx` |
 | Flex: hold to contract, sEMG trace, hand closes | `components/Flex.tsx` |
 | Sheet counter (desktop margin) | `components/SheetCounter.tsx` |
+| Marquee and the big scroll-lit question | `components/Motion.tsx` |
+| Orbit rings, halftone seam, TODO slots | `components/Bits.tsx` |
 | Styles (tokens at the top) | `app/globals.css` |
 
-**Performance.** The still drawing `public/hand-still.webp` paints first. three.js loads only on the visitor's first
-interaction (pointer move, touch, scroll or key), so it never competes with page load. Low-power devices
+**Performance.** The still drawing `public/hand-still.webp` paints first. The three.js code is fetched in idle time
+after load and the hand is built on the visitor's first interaction (pointer move, touch, scroll or key), so it never competes with page load. Low-power devices
 (Save-Data, ≤2 cores or ≤2 GB RAM, no WebGL) keep the still. `prefers-reduced-motion` stops the idle motion,
-cursor follow and REC blink. The grip and Flex toy still respond, because the user starts them.
+cursor follow and REC blink, unpins the hero and leaves the hand half built. The grip and Flex toy still respond,
+because the user starts them.
+
+**Motion.** The hero is driven by one CSS variable, `--p` (scroll progress, set in `Hero.tsx`). Everything else
+that moves with scroll (plate numbers, drawings, orbit rings, section titles, the word-by-word question) uses CSS
+scroll-driven animations (`animation-timeline: view()`), which run off the main thread. Browsers without them get a
+still page.
 
 **Regenerating images** (after changing the hand): run `npm run dev`, then
 `npm run assets -- http://localhost:3000/`. That rewrites `hand-still.webp`, `og.png` and `apple-touch-icon.png`.
@@ -56,4 +67,4 @@ cursor follow and REC blink. The grip and Flex toy still respond, because the us
 - Three notes for the Notes appendix
 - The real domain for `site.url`
 
-Fonts: Archivo and Newsreader (self-hosted subsets), IBM Plex Mono and Caveat (via `next/font`). All are under the SIL Open Font License.
+Fonts: Archivo (self-hosted variable font), IBM Plex Mono and Caveat (via `next/font`). All are under the SIL Open Font License.
